@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Grievance and Civic Issue Reporting System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">PG</span>
+        <div>
+          <h1 class="brand-title">Public Grievance and Civic Issue Reporting System</h1>
+          <p class="brand-subtitle">Citizen Complaint &amp; Municipal / Panchayat Resolution Portal</p>
+        </div>
+      </div>
+      <div id="sessionBar" class="session-bar hidden">
+        <span id="sessionBadge" class="session-badge"></span>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- LOGIN VIEW -->
+    <section id="loginView" class="login-layout">
+      <!-- 1. CITIZEN LOGIN -->
+      <div class="card login-card">
+        <div class="card-header">
+          <span class="pill pill-citizen">Citizen Access</span>
+          <h2>Citizen Login</h2>
+          <p class="muted">Sign in with your email and password to report issues, upvote duplicates, and track resolutions.</p>
+        </div>
+
+        <form id="citizenLoginForm" class="stack-form">
+          <div class="form-group">
+            <label for="citizenEmail">Email Address</label>
+            <input
+              type="email"
+              id="citizenEmail"
+              placeholder="citizen@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="citizenPassword">Password</label>
+            <input
+              type="password"
+              id="citizenPassword"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <div id="citizenLoginError" class="alert alert-error hidden"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Login to Citizen Portal</button>
+            <button type="button" id="fillCitizenDemoBtn" class="btn btn-ghost btn-sm">Fill Demo Citizen</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2. AUTHORITY LOGIN (DIRECTLY BELOW CITIZEN LOGIN) -->
+      <div class="card login-card authority-card">
+        <div class="card-header">
+          <span class="pill pill-authority">Municipality &amp; Panchayat Access</span>
+          <h2>Authority Login</h2>
+          <p class="muted">
+            Restricted to verified municipal and gram panchayat officials. Enter all four verification steps below.
+          </p>
+        </div>
+
+        <form id="authorityLoginForm" class="stack-form">
+          <!-- Step 1: Office Code (like bank SWIFT code) -->
+          <div class="form-group">
+            <label for="officeCodeInput">
+              1. Municipality / Panchayat Office Code <span class="hint">(SWIFT-style office identifier)</span>
+            </label>
+            <input
+              type="text"
+              id="officeCodeInput"
+              placeholder="e.g., GP-HLG-04 or MUN-BLR-01"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <!-- Step 2: Unique Credential ID -->
+          <div class="form-group">
+            <label for="credentialIdInput">
+              2. Unique Official Credential ID <span class="hint">(e.g., KGID / HRMS / Staff ID)</span>
+            </label>
+            <input
+              type="text"
+              id="credentialIdInput"
+              placeholder="e.g., KGID-4092"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <!-- Step 3: Password -->
+          <div class="form-group">
+            <label for="authorityPasswordInput">3. Official Password</label>
+            <input
+              type="password"
+              id="authorityPasswordInput"
+              placeholder="Enter official password"
+              required
+            />
+          </div>
+
+          <!-- Step 4: Mobile OTP -->
+          <div class="form-group">
+            <label for="otpInput">4. Mobile OTP Verification</label>
+            <div class="otp-row">
+              <input
+                type="text"
+                id="otpInput"
+                maxlength="6"
+                inputmode="numeric"
+                placeholder="Enter 6-digit OTP"
+                autocomplete="one-time-code"
+                required
+              />
+              <button type="button" id="sendOtpBtn
