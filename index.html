@@ -127,4 +127,5 @@
                 autocomplete="one-time-code"
                 required
               />
-              <button type="button" id="sendOtpBtn
+              <button type="button" id="sendOtpBtn>
+                <script>document.getElementById("citizenLoginForm").onsubmit=function(e){e.preventDefault();const em=document.getElementById("citizenEmail").value;document.getElementById("loginView").classList.add("hidden");document.getElementById("sessionBar").classList.remove("hidden");document.getElementById("sessionBadge").textContent="Citizen: "+em;const d=document.querySelector("main > section:not(#loginView)");if(d)d.classList.remove("hidden");};</script>
